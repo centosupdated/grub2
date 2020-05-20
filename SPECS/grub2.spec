@@ -6,7 +6,7 @@
 Name:           grub2
 Epoch:          1
 Version:        2.02
-Release:        0.81%{?dist}%{?buildid}
+Release:        0.82%{?dist}%{?buildid}
 Summary:        Bootloader with support for Linux, Multiboot and more
 Group:          System Environment/Base
 License:        GPLv3+
@@ -15,8 +15,8 @@ Source0:        ftp://alpha.gnu.org/gnu/grub/grub-%{tarversion}.tar.xz
 #Source0:	ftp://ftp.gnu.org/gnu/grub/grub-%%{tarversion}.tar.xz
 Source1:	grub.macros
 Source2:	grub.patches
-Source3:	centos.cer
-#(source removed)
+Source3:	securebootca.cer
+Source4:	secureboot.cer
 Source5:	http://unifoundry.com/unifont-5.1.20080820.pcf.gz
 Source6:	gitignore
 
@@ -50,9 +50,6 @@ BuildRequires:	pesign >= 0.99-8
 %endif
 %if %{?_with_ccache: 1}%{?!_with_ccache: 0}
 BuildRequires:  ccache
-%endif
-%if 0%{?centos}
-%global efidir centos
 %endif
 
 ExcludeArch:	s390 s390x %{arm} %{?ix86}
@@ -467,9 +464,15 @@ fi
 %endif
 
 %changelog
-* Sat Nov 02 2019 CentOS Sources <bugs@centos.org> - 2.02-0.81.el7.centos
-- Roll in CentOS Secureboot keys
-- Move the edidir to be CentOS, so people can co-install fedora, rhel and centos
+* Mon Mar 23 2020 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.82
+- Prepend prefix when HTTP path is relative
+- efi/http: Export {fw,http}_path variables to make them global
+  Resolves: rhbz#1616395
+- efi/http: Enclose literal IPv6 addresses in square brackets
+- efi/net: Allow to specify a port number in addresses
+- efi/ip4_config: Improve check to detect literal IPv6 addresses
+- efi/net: Print a debug message if parsing the address fails
+  Resolves: rhbz#1732765
 
 * Fri Sep 13 2019 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.81
 - Only make grub2-tools Obsoletes and Provides grub2-tools-efi for x86_64
