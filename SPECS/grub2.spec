@@ -25,7 +25,7 @@ Source8:	strtoull_test.c
 Source9:	20-grub.install
 Source12:	99-grub-mkconfig.install
 Source13:	securebootca.cer
-Source14:	secureboot.cer
+#(source removed)
 
 %include %{SOURCE1}
 
@@ -498,6 +498,9 @@ fi
 %endif
 
 %changelog
+* Tue Jul 28 2020 CentOS Sources <bugs@centos.org> - 2.02-84.el8.centos
+- Apply debranding changes
+
 * Tue May 19 2020 Javier Martinez Canillas <javierm@redhat.com> - 2.02-84
 - Add fixes for greenboot support
   Resolves: rhbz#1832336
