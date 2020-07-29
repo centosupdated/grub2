@@ -500,6 +500,9 @@ fi
 %endif
 
 %changelog
+* Wed Jul 29 2020 CentOS Sources <bugs@centos.org> - 2.02-87.el8.centos
+- Apply debranding changes
+
 * Tue Jul 28 2020 Peter Jones <pjones@redhat.com> - 2.02-87
 - Fix several CVEs
   Resolves: CVE-2020-10713
