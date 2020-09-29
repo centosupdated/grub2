@@ -6,7 +6,7 @@
 Name:           grub2
 Epoch:          1
 Version:        2.02
-Release:        0.86%{?dist}%{?buildid}
+Release:        0.87%{?dist}%{?buildid}
 Summary:        Bootloader with support for Linux, Multiboot and more
 Group:          System Environment/Base
 License:        GPLv3+
@@ -466,7 +466,32 @@ fi
 %endif
 
 %changelog
-* Tue Jul 28 2020 Peter Jones <pjones@redhat.com> - 2.02-0.86
+* Mon Aug 24 2020 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87
+- Fix TFTP timeouts when trying to fetch files larger than 65535 KiB
+  Resolves: rhbz#1869987
+
+* Mon Jul 27 2020 Peter Jones <pjones@redhat.com> - 2.02-0.86
+- Fix a mis-merge
+  Related: CVE-2020-15705
+
+* Mon Jul 27 2020 Peter Jones <pjones@redhat.com> - 2.02-0.85
+- Couple more late fixes.
+  Resolves: CVE-2020-10713
+  Resolves: CVE-2020-14308
+  Resolves: CVE-2020-14309
+  Resolves: CVE-2020-14310
+  Resolves: CVE-2020-14311
+  Resolves: CVE-2020-15705
+
+* Sun Jul 26 2020 Peter Jones <pjones@redhat.com> - 2.02-0.84
+- Couple more late fixes.
+  Resolves: CVE-2020-10713
+  Resolves: CVE-2020-14308
+  Resolves: CVE-2020-14309
+  Resolves: CVE-2020-14310
+  Resolves: CVE-2020-14311
+
+* Mon Jul 20 2020 Peter Jones <pjones@redhat.com> - 2.02-0.83
 - Fix several CVEs:
   Resolves: CVE-2020-10713
   Resolves: CVE-2020-14308
@@ -477,10 +502,12 @@ fi
 * Mon Mar 23 2020 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.82
 - Prepend prefix when HTTP path is relative
 - efi/http: Export {fw,http}_path variables to make them global
+  Resolves: rhbz#1616395
 - efi/http: Enclose literal IPv6 addresses in square brackets
 - efi/net: Allow to specify a port number in addresses
 - efi/ip4_config: Improve check to detect literal IPv6 addresses
 - efi/net: Print a debug message if parsing the address fails
+  Resolves: rhbz#1732765
 
 * Fri Sep 13 2019 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.81
 - Only make grub2-tools Obsoletes and Provides grub2-tools-efi for x86_64

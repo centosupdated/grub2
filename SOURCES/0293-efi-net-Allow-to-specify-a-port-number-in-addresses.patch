@@ -17,6 +17,8 @@ error: net/efi/net.c:782:unrecognised network address '192.168.122.1:8080'
 
 error: net/efi/net.c:781:unrecognised network address '[2000:dead:beef:a::1]:8080'
 
+Resolves: rhbz#1732765
+
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 ---
  grub-core/net/efi/net.c | 4 ++--

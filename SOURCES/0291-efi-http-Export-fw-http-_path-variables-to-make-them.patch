@@ -17,6 +17,8 @@ so are only found in the initial context.
 This can cause commands like configfile that create a new context to fail
 because the fw_path and http_path variables will not be found.
 
+Resolves: rhbz#1616395
+
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 ---
  grub-core/kern/main.c    | 1 +

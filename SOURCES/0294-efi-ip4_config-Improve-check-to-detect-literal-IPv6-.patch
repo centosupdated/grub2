@@ -13,6 +13,8 @@ the following error message:
 
 error: net/efi/net.c:785:unrecognised network address '2000:dead:beef:a::1'
 
+Resolves: rhbz#1732765
+
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 ---
  grub-core/net/efi/ip4_config.c | 13 ++++++++++++-

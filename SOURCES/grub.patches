@@ -332,3 +332,4 @@ Patch0331: 0331-efilinux-Fix-integer-overflows-in-grub_cmd_initrd.patch
 Patch0332: 0332-linux-loader-avoid-overflow-on-initrd-size-calculati.patch
 Patch0333: 0333-linuxefi-fail-kernel-validation-without-shim-protoco.patch
 Patch0334: 0334-linux-Fix-integer-overflows-in-initrd-size-handling.patch
+Patch0335: 0335-tftp-roll-over-block-counter-to-prevent-timeouts-with.patch
