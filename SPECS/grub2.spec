@@ -500,6 +500,9 @@ fi
 %endif
 
 %changelog
+* Tue Nov 03 2020 CentOS Sources <bugs@centos.org> - 2.02-90.el8.centos
+- Apply debranding changes
+
 * Mon Aug 31 2020 Javier Martinez Canillas <javierm@redhat.com> - 2.02-90
 - Roll over TFTP block counter to prevent timeouts with data packets
   Resolves: rhbz#1871034
