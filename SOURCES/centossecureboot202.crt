@@ -1,0 +1,84 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            93:c2:04:d8:bd:77:6b:12
+    Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=CentOS Secure Boot CA 2/emailAddress=security@centos.org
+        Validity
+            Not Before: Jun  9 10:37:54 2020 GMT
+            Not After : Jan 18 10:37:54 2038 GMT
+        Subject: CN=CentOS Secure Boot Signing 202/emailAddress=security@centos.org
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:d4:f0:32:4d:50:7a:c0:41:d6:61:68:59:5e:5b:
+                    ce:65:e3:e9:7b:01:e4:53:94:c9:b7:c1:6b:b7:12:
+                    0b:bc:8f:d7:17:1b:c1:77:3a:08:17:ba:23:f1:bd:
+                    98:f0:7c:cb:96:70:2e:0e:2e:96:66:b7:9f:29:12:
+                    6f:ee:30:33:a1:a5:ee:f9:4b:a3:fb:52:45:d8:7e:
+                    c2:e8:a9:20:a9:f2:2e:f4:44:b7:85:3f:34:7c:c0:
+                    73:1d:73:63:2f:11:a0:7d:df:e7:5a:20:b9:b9:ff:
+                    5d:0e:6d:90:86:1f:2e:fa:c7:b5:94:37:80:46:0d:
+                    fb:5f:f8:26:f4:ce:2f:0d:5b:bf:e5:8d:a5:12:d7:
+                    ba:cf:16:f2:5c:10:ae:a0:80:a8:dc:c4:6b:00:24:
+                    f4:4b:f0:01:82:7e:4b:1c:b6:d6:ac:e1:72:32:07:
+                    5d:48:4a:cd:ba:5c:9c:09:72:89:b2:2e:60:f7:b7:
+                    ed:ea:b6:0d:ae:63:f8:09:a1:8f:62:ee:09:d2:cb:
+                    0a:81:df:7c:72:4b:bf:bd:fb:59:24:84:1f:1d:ce:
+                    36:bc:4c:13:84:ca:c5:e0:81:bb:ec:61:8f:9f:78:
+                    88:43:8d:e0:16:b2:ab:90:14:23:29:ce:1d:e7:a1:
+                    bb:4a:93:f9:f8:8d:b8:ff:2f:30:74:66:b2:31:89:
+                    b1:7d
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature
+            X509v3 Extended Key Usage: critical
+                Code Signing
+            X509v3 Subject Key Identifier: 
+                1E:55:FF:FF:01:71:5F:F1:28:7F:C8:A9:7C:AF:83:9F:ED:7A:33:0B
+            X509v3 Authority Key Identifier: 
+                keyid:70:00:7F:99:20:9C:12:6B:E1:47:74:EA:EC:7B:6D:96:31:F3:4D:CA
+
+    Signature Algorithm: sha256WithRSAEncryption
+         6b:1b:fa:f3:a8:c0:1e:e7:55:49:f2:4e:16:1f:9a:1b:22:9c:
+         ff:c9:81:d0:5b:d6:28:3c:38:91:65:b5:ca:63:e6:9d:13:2d:
+         5f:f5:cc:67:c2:82:55:73:8f:8b:0c:0c:a9:60:2a:a8:b2:19:
+         c1:a7:87:94:d8:69:5e:3c:88:e5:32:8a:4c:a6:6f:69:8b:c5:
+         f2:7e:8e:d2:af:37:2d:27:73:c7:ad:9d:bc:14:08:a8:aa:57:
+         22:37:be:c6:d2:2d:a3:70:81:4a:88:8c:a3:44:89:6c:7d:9d:
+         9f:db:ff:5c:c6:ec:6d:97:b0:08:8d:76:c6:14:d0:25:81:a3:
+         09:b6:f2:89:32:12:b2:f2:71:71:b6:ac:c1:65:d1:9c:6b:e1:
+         a4:4e:74:d0:01:17:ad:38:0f:17:86:07:56:b3:a1:86:5d:99:
+         ef:d6:55:98:b9:ce:63:46:8b:37:c4:53:55:8b:7a:10:75:90:
+         fd:e6:62:f0:6c:af:89:91:17:34:f7:99:77:6d:29:fa:92:bb:
+         c3:45:77:fe:a3:15:da:54:7d:47:16:b6:6f:94:09:b8:5f:ca:
+         e9:34:a2:bf:18:cd:d3:f4:17:2c:98:e4:e4:ca:46:ad:4b:a4:
+         34:77:47:ec:5d:21:a6:cf:5c:b9:5a:47:ca:04:a1:93:56:13:
+         0a:cc:47:91
+-----BEGIN CERTIFICATE-----
+MIIDjjCCAnagAwIBAgIJAJPCBNi9d2sSMA0GCSqGSIb3DQEBCwUAMEYxIDAeBgNV
+BAMMF0NlbnRPUyBTZWN1cmUgQm9vdCBDQSAyMSIwIAYJKoZIhvcNAQkBFhNzZWN1
+cml0eUBjZW50b3Mub3JnMB4XDTIwMDYwOTEwMzc1NFoXDTM4MDExODEwMzc1NFow
+TTEnMCUGA1UEAwweQ2VudE9TIFNlY3VyZSBCb290IFNpZ25pbmcgMjAyMSIwIAYJ
+KoZIhvcNAQkBFhNzZWN1cml0eUBjZW50b3Mub3JnMIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEA1PAyTVB6wEHWYWhZXlvOZePpewHkU5TJt8FrtxILvI/X
+FxvBdzoIF7oj8b2Y8HzLlnAuDi6WZrefKRJv7jAzoaXu+Uuj+1JF2H7C6KkgqfIu
+9ES3hT80fMBzHXNjLxGgfd/nWiC5uf9dDm2Qhh8u+se1lDeARg37X/gm9M4vDVu/
+5Y2lEte6zxbyXBCuoICo3MRrACT0S/ABgn5LHLbWrOFyMgddSErNulycCXKJsi5g
+97ft6rYNrmP4CaGPYu4J0ssKgd98cku/vftZJIQfHc42vEwThMrF4IG77GGPn3iI
+Q43gFrKrkBQjKc4d56G7SpP5+I24/y8wdGayMYmxfQIDAQABo3gwdjAMBgNVHRMB
+Af8EAjAAMA4GA1UdDwEB/wQEAwIHgDAWBgNVHSUBAf8EDDAKBggrBgEFBQcDAzAd
+BgNVHQ4EFgQUHlX//wFxX/Eof8ipfK+Dn+16MwswHwYDVR0jBBgwFoAUcAB/mSCc
+EmvhR3Tq7HttljHzTcowDQYJKoZIhvcNAQELBQADggEBAGsb+vOowB7nVUnyThYf
+mhsinP/JgdBb1ig8OJFltcpj5p0TLV/1zGfCglVzj4sMDKlgKqiyGcGnh5TYaV48
+iOUyikymb2mLxfJ+jtKvNy0nc8etnbwUCKiqVyI3vsbSLaNwgUqIjKNEiWx9nZ/b
+/1zG7G2XsAiNdsYU0CWBowm28okyErLycXG2rMFl0Zxr4aROdNABF604DxeGB1az
+oYZdme/WVZi5zmNGizfEU1WLehB1kP3mYvBsr4mRFzT3mXdtKfqSu8NFd/6jFdpU
+fUcWtm+UCbhfyuk0or8YzdP0FyyY5OTKRq1LpDR3R+xdIabPXLlaR8oEoZNWEwrM
+R5E=
+-----END CERTIFICATE-----
