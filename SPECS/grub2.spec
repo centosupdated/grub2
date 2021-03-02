@@ -503,6 +503,9 @@ fi
 %endif
 
 %changelog
+* Tue Mar 02 2021 CentOS Sources <bugs@centos.org> - 2.02-90.el8.centos.1
+- Apply debranding changes
+
 * Thu Feb 25 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-90.el8_3.1
 - Fix another batch of CVEs
   Resolves: CVE-2020-14372
