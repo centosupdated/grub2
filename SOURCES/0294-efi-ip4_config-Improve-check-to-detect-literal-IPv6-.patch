@@ -1,7 +1,7 @@
-From f865c027b51915e178945168b8f94c4148b43907 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Javier Martinez Canillas <javierm@redhat.com>
 Date: Mon, 9 Mar 2020 15:30:05 +0100
-Subject: [PATCH 294/335] efi/ip4_config: Improve check to detect literal IPv6
+Subject: [PATCH] efi/ip4_config: Improve check to detect literal IPv6
  addresses
 
 The grub_efi_string_to_ip4_address() function wrongly assumes that an IPv6
@@ -46,6 +46,3 @@ index b711a5d9457..313c818b184 100644
    for (i = 0; i < 4; i++)
      {
        unsigned long t;
--- 
-2.26.2
-

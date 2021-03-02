@@ -1,8 +1,7 @@
-From d71587f7ed21e623e1c61855c127a13b7256e421 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Javier Martinez Canillas <javierm@redhat.com>
 Date: Tue, 10 Mar 2020 11:23:49 +0100
-Subject: [PATCH 295/335] efi/net: Print a debug message if parsing the address
- fails
+Subject: [PATCH] efi/net: Print a debug message if parsing the address fails
 
 Currently if parsing the address fails an error message is printed. But in
 most cases this isn't a fatal error since the grub_efi_net_parse_address()
@@ -67,6 +66,3 @@ index 8981abcb83d..86bcae281a7 100644
      {
        grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("disk `%s' no route found"),
  		  name);
--- 
-2.26.2
-

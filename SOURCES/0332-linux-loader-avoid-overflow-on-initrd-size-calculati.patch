@@ -1,8 +1,7 @@
-From ca8b750f4c618cecddb3c2694509dc19daeae46a Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Fri, 24 Jul 2020 13:57:27 -0400
-Subject: [PATCH 332/336] linux loader: avoid overflow on initrd size
- calculation
+Subject: [PATCH] linux loader: avoid overflow on initrd size calculation
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
@@ -24,6 +23,3 @@ index be6fa0f4d45..2305281df04 100644
    if (!initrd_ctx->components)
      return grub_errno;
  
--- 
-2.26.2
-

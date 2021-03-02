@@ -1,7 +1,7 @@
-From 7bfc4727df287c0cf642cf4861c7ede073996f96 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Sun, 19 Jul 2020 14:43:31 -0400
-Subject: [PATCH 318/336] hfsplus: fix two more overflows
+Subject: [PATCH] hfsplus: fix two more overflows
 
 Both node->size and node->namelen come from the supplied filesystem,
 which may be user-supplied.  We can't trust them for the math unless we
@@ -52,6 +52,3 @@ index 05016ee98a4..2ef0b8d3fec 100644
    if (! filename)
      return 0;
  
--- 
-2.26.2
-

@@ -1,8 +1,8 @@
-From b3725e88e9124bcdc77b962bf25863e2e50d7fc2 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Alexey Makhalov <amakhalov@vmware.com>
 Date: Wed, 15 Jul 2020 06:42:37 +0000
-Subject: [PATCH 313/336] relocator: Protect grub_relocator_alloc_chunk_addr()
- input args against integer underflow/overflow
+Subject: [PATCH] relocator: Protect grub_relocator_alloc_chunk_addr() input
+ args against integer underflow/overflow
 
 Use arithmetic macros from safemath.h to accomplish it. In this commit,
 I didn't want to be too paranoid to check every possible math equation
@@ -161,6 +161,3 @@ index fdf61b6f9f7..66731d2528b 100644
    grub_xnu_heap_size += size;
    grub_dprintf ("xnu", "val=%p\n", *src);
    return GRUB_ERR_NONE;
--- 
-2.26.2
-

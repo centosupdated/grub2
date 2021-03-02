@@ -1,8 +1,7 @@
-From 1f12e039922b59787070bb311da86d16e498da66 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Chris Coulson <chris.coulson@canonical.com>
 Date: Fri, 10 Jul 2020 11:21:14 +0100
-Subject: [PATCH 315/336] script: Remove unused fields from
- grub_script_function struct
+Subject: [PATCH] script: Remove unused fields from grub_script_function struct
 
 Signed-off-by: Chris Coulson <chris.coulson@canonical.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
@@ -29,6 +28,3 @@ index 360c2be1f05..b382bcf09bc 100644
  };
  typedef struct grub_script_function *grub_script_function_t;
  
--- 
-2.26.2
-

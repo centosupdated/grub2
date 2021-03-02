@@ -1,7 +1,7 @@
-From 7ba278675832c85846faa7191a958a84cb7ace11 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Date: Tue, 7 Jul 2020 22:02:31 -0400
-Subject: [PATCH 310/336] udf: Fix memory leak
+Subject: [PATCH] udf: Fix memory leak
 
 Fixes: CID 73796
 
@@ -51,6 +51,3 @@ index 99b001f2066..c23c0120f49 100644
  
  	      if (filename && hook (filename, type, child, hook_data))
  		{
--- 
-2.26.2
-

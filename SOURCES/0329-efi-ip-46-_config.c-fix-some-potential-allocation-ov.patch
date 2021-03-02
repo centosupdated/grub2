@@ -1,8 +1,7 @@
-From ed7411d55fd5eae7b6c540e99cb2f41156d3e4c5 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Sun, 19 Jul 2020 17:27:00 -0400
-Subject: [PATCH 329/336] efi/ip[46]_config.c: fix some potential allocation
- overflows
+Subject: [PATCH] efi/ip[46]_config.c: fix some potential allocation overflows
 
 In theory all of this data comes from the firmware stack and it should
 be safe, but it's better to be paranoid.
@@ -136,6 +135,3 @@ index 017c4d05bc7..a46f6f9b685 100644
      {
        char *gateway, *destination;
        grub_uint64_t u64_gateway[2];
--- 
-2.26.2
-

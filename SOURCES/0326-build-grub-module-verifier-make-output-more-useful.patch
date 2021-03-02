@@ -1,7 +1,7 @@
-From a0951a168054fa30a1c1d48b5edf066d8e08900d Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Sat, 18 Jul 2020 18:28:14 -0400
-Subject: [PATCH 326/336] build-grub-module-verifier: make output more useful
+Subject: [PATCH] build-grub-module-verifier: make output more useful
 
 - show the user which module has the error
 - show which section relocation errors are in
@@ -10,7 +10,7 @@ Subject: [PATCH 326/336] build-grub-module-verifier: make output more useful
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
  util/grub-module-verifier.c    |  4 +--
- util/grub-module-verifierXX.c  | 61 ++++++++++++++++++----------------
+ util/grub-module-verifierXX.c  | 61 ++++++++++++++++++++++--------------------
  include/grub/module_verifier.h |  4 +--
  3 files changed, 36 insertions(+), 33 deletions(-)
 
@@ -231,6 +231,3 @@ index 6cddff30f2e..7dd0fa18ec8 100644
 -void grub_module_verify32(void *module_img, size_t module_size, const struct grub_module_verifier_arch *arch);
 +void grub_module_verify64(void *module_img, size_t module_size, const struct grub_module_verifier_arch *arch, const char * filename);
 +void grub_module_verify32(void *module_img, size_t module_size, const struct grub_module_verifier_arch *arch, const char * filename);
--- 
-2.26.2
-

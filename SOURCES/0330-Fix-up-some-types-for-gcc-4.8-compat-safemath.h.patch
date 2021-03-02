@@ -1,7 +1,7 @@
-From 69af5fe86a8d3788c1bb95cbbacdb7d9b3f774d7 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Thu, 23 Jul 2020 15:02:48 -0400
-Subject: [PATCH 330/336] Fix up some types for gcc 4.8 compat safemath.h
+Subject: [PATCH] Fix up some types for gcc 4.8 compat safemath.h
 
 The compat macros aren't as forgiving as __builtin_*_overflow().
 
@@ -214,6 +214,3 @@ index 2143ff7cd89..d89c0dafd52 100644
  		goto fail;
  
  	      n = grub_realloc (out->combining_ptr, sz);
--- 
-2.26.2
-

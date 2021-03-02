@@ -1,8 +1,7 @@
-From 4ff5717d7c45e53637ac5dedf8b37bc25268e2e7 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Javier Martinez Canillas <javierm@redhat.com>
 Date: Thu, 5 Mar 2020 16:21:47 +0100
-Subject: [PATCH 291/335] efi/http: Export {fw,http}_path variables to make
- them global
+Subject: [PATCH] efi/http: Export {fw,http}_path variables to make them global
 
 The fw_path environment variable is used by http_configure() function to
 determine the HTTP path that should be used as prefix when using relative
@@ -49,6 +48,3 @@ index de351b2cd03..755b7a6d054 100644
  	}
      }
  
--- 
-2.26.2
-

@@ -1,7 +1,7 @@
-From 2370f3f3db0f6887d6be36880be9dc6237cb4f3f Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Stephen Benjamin <stephen@redhat.com>
 Date: Thu, 16 Aug 2018 16:58:51 -0400
-Subject: [PATCH 290/335] Prepend prefix when HTTP path is relative
+Subject: [PATCH] Prepend prefix when HTTP path is relative
 
 This sets a couple of variables.  With the url http://www.example.com/foo/bar :
 http_path: /foo/bar
@@ -9,8 +9,8 @@ http_url: http://www.example.com/foo/bar
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
- grub-core/kern/main.c    | 10 ++++-
- grub-core/net/efi/http.c | 82 ++++++++++++++++++++++++++++++----------
+ grub-core/kern/main.c    | 10 +++++-
+ grub-core/net/efi/http.c | 82 ++++++++++++++++++++++++++++++++++++------------
  2 files changed, 71 insertions(+), 21 deletions(-)
 
 diff --git a/grub-core/kern/main.c b/grub-core/kern/main.c
@@ -148,6 +148,3 @@ index 243acbaa35b..de351b2cd03 100644
  
    buf = grub_malloc (size);
    efihttp_read (dev, buf, size);
--- 
-2.26.2
-

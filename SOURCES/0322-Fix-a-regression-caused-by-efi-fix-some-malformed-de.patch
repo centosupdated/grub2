@@ -1,8 +1,8 @@
-From a5c5bcf1ac7b0057496b10a030fe1d9d24eb2775 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Chris Coulson <chris.coulson@canonical.com>
 Date: Wed, 22 Jul 2020 17:06:04 +0100
-Subject: [PATCH 322/336] Fix a regression caused by "efi: fix some malformed
- device path arithmetic errors"
+Subject: [PATCH] Fix a regression caused by "efi: fix some malformed device
+ path arithmetic errors"
 
 This commit introduced a bogus check inside copy_file_path to
 determine whether the destination grub_efi_file_path_device_path_t
@@ -83,6 +83,3 @@ index b90dfd6c5a6..dbcdf333b62 100644
  
    /* Fill the end of device path nodes.  */
    d = GRUB_EFI_NEXT_DEVICE_PATH (d);
--- 
-2.26.2
-

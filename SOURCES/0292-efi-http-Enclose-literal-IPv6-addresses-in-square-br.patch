@@ -1,8 +1,7 @@
-From 37bc0adedaba1c662125f9ece262c918155d69ac Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Javier Martinez Canillas <javierm@redhat.com>
 Date: Thu, 5 Mar 2020 16:21:58 +0100
-Subject: [PATCH 292/335] efi/http: Enclose literal IPv6 addresses in square
- brackets
+Subject: [PATCH] efi/http: Enclose literal IPv6 addresses in square brackets
 
 According to RFC 2732 (https://www.ietf.org/rfc/rfc2732.txt), literal IPv6
 addresses must be enclosed in square brackets. But GRUB currently does not
@@ -113,6 +112,3 @@ index 755b7a6d054..fc8cb25ae0a 100644
    if (status != GRUB_EFI_SUCCESS)
      {
        efi_call_1 (b->close_event, request_token.event);
--- 
-2.26.2
-
