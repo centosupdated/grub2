@@ -503,6 +503,9 @@ fi
 %endif
 
 %changelog
+* Tue Mar 30 2021 CentOS Sources <bugs@centos.org> - 2.02-99.el8.centos
+- Apply debranding changes
+
 * Thu Feb 25 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-99
 - Fix bug of grub2-install not checking for the SBAT option
   Resolves: CVE-2020-14372
