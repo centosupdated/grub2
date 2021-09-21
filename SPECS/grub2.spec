@@ -503,6 +503,9 @@ fi
 %endif
 
 %changelog
+* Tue Sep 21 2021 CentOS Sources <bugs@centos.org> - 2.02-99.el8.centos.1
+- Apply debranding changes
+
 * Mon May 17 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-99.el8_4.1
 - Fix boot failures in ppc64le caused by storage race condition (diegodo)
   Resolves: rhbz#1961265
