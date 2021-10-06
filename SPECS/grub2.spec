@@ -523,6 +523,9 @@ fi
 %endif
 
 %changelog
+* Wed Oct 06 2021 CentOS Sources <bugs@centos.org> - 2.02-106.el8.centos
+- Apply debranding changes
+
 * Thu Aug 19 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-106
 - Fix device discoverability on PowerVM when the prefix is not set (dja)
   Related: rhbz#1899864
