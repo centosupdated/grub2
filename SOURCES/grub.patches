@@ -446,3 +446,4 @@ Patch0445: 0445-Add-at_keyboard_fallback_set-var-to-force-the-set-ma.patch
 Patch0446: 0446-ieee1275-powerpc-implements-fibre-channel-discovery-.patch
 Patch0447: 0447-ieee1275-powerpc-enables-device-mapper-discovery.patch
 Patch0448: 0448-ieee1275-Avoiding-many-unecessary-open-close.patch
+Patch0449: 0449-ieee1275-ofdisk-retry-on-open-failure.patch
