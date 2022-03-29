@@ -510,6 +510,9 @@ fi
 %endif
 
 %changelog
+* Tue Mar 29 2022 CentOS Sources <bugs@centos.org> - 2.02-120.el8.centos
+- Apply debranding changes
+
 * Fri Feb 28 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-120
 - Bump signing
 - Resolves: #2032294
