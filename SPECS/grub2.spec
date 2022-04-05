@@ -7,7 +7,7 @@
 Name:		grub2
 Epoch:		1
 Version:	2.02
-Release:	122%{?dist}
+Release:	123%{?dist}
 Summary:	Bootloader with support for Linux, Multiboot and more
 Group:		System Environment/Base
 License:	GPLv3+
@@ -510,6 +510,10 @@ fi
 %endif
 
 %changelog
+* Mon Mar 28 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-123
+- Bump for signing
+- Resolves: #2061252
+
 * Wed Mar 09 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-122
 - Fix initialization on efidisk patch
 - Resolves: #2061252
