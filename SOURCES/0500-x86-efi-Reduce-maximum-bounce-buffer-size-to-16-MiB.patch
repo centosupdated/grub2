@@ -22,6 +22,8 @@ Resolves: rhbz#1838633
 
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 (cherry picked from commit 1c0d2ebdddf69962395f0fa4578446654512f3c4)
+(cherry picked from commit e3793d1681d3fbcb073428f929aa71103c7173e8)
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  grub-core/loader/i386/efi/linux.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

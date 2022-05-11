@@ -7,6 +7,8 @@ This helps enable allocations above 4GB.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 (cherry picked from commit cfea4ae780f8860d472cd2d5a9765ec2fe2adc83)
+(cherry picked from commit 636db87fd6f5543e96eb345b9ffab9bde7bdc636)
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  grub-core/loader/i386/efi/linux.c | 167 +++++++++++++++++++++-----------------
  1 file changed, 94 insertions(+), 73 deletions(-)

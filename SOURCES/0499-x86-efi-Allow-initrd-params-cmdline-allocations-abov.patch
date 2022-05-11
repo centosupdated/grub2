@@ -9,6 +9,8 @@ params->code32_start is used.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 (cherry picked from commit 2b636967018431b046b625ad4753c8de51f7f6b2)
+(cherry picked from commit 1c28ed42e2e35b4b5afb4016341449d40616e287)
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  grub-core/loader/i386/efi/linux.c | 67 +++++++++++++++++++++++++++++++++++----
  include/grub/i386/linux.h         |  6 +++-
