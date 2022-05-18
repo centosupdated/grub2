@@ -39,17 +39,19 @@ loader flag to be used by efi halt/reboot path.
 
 Signed-off-by: Alexey Makhalov <amakhalov@vmware.com>
 Reviewed-by: Darren Kenny <darren.kenny@oracle.com>
+[rharwood: fix backport issue with exit/reboot]
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  grub-core/kern/arm/efi/init.c  | 3 +++
- grub-core/kern/efi/efi.c       | 7 ++++---
+ grub-core/kern/efi/efi.c       | 3 ++-
  grub-core/kern/i386/efi/init.c | 9 +++++++--
  grub-core/kern/ia64/efi/init.c | 9 +++++++--
  grub-core/lib/efi/halt.c       | 3 ++-
  include/grub/loader.h          | 1 +
- 6 files changed, 24 insertions(+), 8 deletions(-)
+ 6 files changed, 22 insertions(+), 6 deletions(-)
 
 diff --git a/grub-core/kern/arm/efi/init.c b/grub-core/kern/arm/efi/init.c
-index 06df60e2f0e..40c3b467fc6 100644
+index 06df60e2f..40c3b467f 100644
 --- a/grub-core/kern/arm/efi/init.c
 +++ b/grub-core/kern/arm/efi/init.c
 @@ -71,4 +71,7 @@ grub_machine_fini (int flags)
@@ -61,25 +63,21 @@ index 06df60e2f0e..40c3b467fc6 100644
 +    grub_efi_memory_fini ();
  }
 diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index 42c68307f3f..6c4099a685d 100644
+index 42c68307f..72080c4f6 100644
 --- a/grub-core/kern/efi/efi.c
 +++ b/grub-core/kern/efi/efi.c
-@@ -162,9 +162,10 @@ grub_exit (int retval)
+@@ -162,7 +162,8 @@ grub_exit (int retval)
    if (retval == 0)
      rc = GRUB_EFI_SUCCESS;
  
 -  grub_machine_fini (GRUB_LOADER_FLAG_NORETURN);
--  efi_call_4 (grub_efi_system_table->boot_services->exit,
--              grub_efi_image_handle, rc, 0, 0);
 +  grub_machine_fini (GRUB_LOADER_FLAG_NORETURN |
 +		     GRUB_LOADER_FLAG_EFI_KEEP_ALLOCATED_MEMORY);
-+  efi_call_4 (grub_efi_system_table->runtime_services->reset_system,
-+              GRUB_EFI_RESET_COLD, rc, 0, NULL);
+   efi_call_4 (grub_efi_system_table->boot_services->exit,
+               grub_efi_image_handle, rc, 0, 0);
    for (;;) ;
- }
- 
 diff --git a/grub-core/kern/i386/efi/init.c b/grub-core/kern/i386/efi/init.c
-index a28316cc640..46476e27eae 100644
+index a28316cc6..46476e27e 100644
 --- a/grub-core/kern/i386/efi/init.c
 +++ b/grub-core/kern/i386/efi/init.c
 @@ -38,6 +38,11 @@ grub_machine_init (void)
@@ -97,7 +95,7 @@ index a28316cc640..46476e27eae 100644
 +    grub_efi_memory_fini ();
  }
 diff --git a/grub-core/kern/ia64/efi/init.c b/grub-core/kern/ia64/efi/init.c
-index b5ecbd09121..f1965571b1d 100644
+index b5ecbd091..f1965571b 100644
 --- a/grub-core/kern/ia64/efi/init.c
 +++ b/grub-core/kern/ia64/efi/init.c
 @@ -70,6 +70,11 @@ grub_machine_init (void)
@@ -115,7 +113,7 @@ index b5ecbd09121..f1965571b1d 100644
 +    grub_efi_memory_fini ();
  }
 diff --git a/grub-core/lib/efi/halt.c b/grub-core/lib/efi/halt.c
-index e9441c844ac..a69a77681e3 100644
+index e9441c844..a69a77681 100644
 --- a/grub-core/lib/efi/halt.c
 +++ b/grub-core/lib/efi/halt.c
 @@ -28,7 +28,8 @@
@@ -129,7 +127,7 @@ index e9441c844ac..a69a77681e3 100644
    grub_acpi_halt ();
  #endif
 diff --git a/include/grub/loader.h b/include/grub/loader.h
-index 7f82a499fd9..b208642821b 100644
+index 7f82a499f..b20864282 100644
 --- a/include/grub/loader.h
 +++ b/include/grub/loader.h
 @@ -33,6 +33,7 @@ enum
