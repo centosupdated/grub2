@@ -30,8 +30,6 @@ Conflicts:
         Context diffs in includes.
 
 Signed-off-by: Lenny Szubowicz <lszubowi@redhat.com>
-(cherry picked from commit dfda0768b4b5b4cb1ceb5173d8fab515fe1dc9b0)
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  grub-core/kern/efi/mm.c           |  8 ++++----
  grub-core/loader/i386/efi/linux.c | 24 +++++++++++++++++-------

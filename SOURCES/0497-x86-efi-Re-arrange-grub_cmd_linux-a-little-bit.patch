@@ -7,8 +7,6 @@ This just helps the next patch be easier to read.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 (cherry picked from commit 486cdd48889b30b03143c393e59a75ea040b5c40)
-(cherry picked from commit e36369de545e6950eec4bf86dd1639fe8506e1aa)
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  grub-core/loader/i386/efi/linux.c | 75 +++++++++++++++++++++------------------
  1 file changed, 41 insertions(+), 34 deletions(-)
