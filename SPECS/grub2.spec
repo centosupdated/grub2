@@ -510,6 +510,9 @@ fi
 %endif
 
 %changelog
+* Thu Jun 16 2022 CentOS Sources <bugs@centos.org> - 2.02-123.el8.centos.8
+- Apply debranding changes
+
 * Fri Jun 03 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-123.el8_6.8
 - CVE fixes for 2022-06-07
 - CVE-2022-28736 CVE-2022-28735 CVE-2022-28734 CVE-2022-28733
