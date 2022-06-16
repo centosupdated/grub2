@@ -9,7 +9,7 @@ That is consistent with the menu help text
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
-index 5d5f7b539f5..ec1cd257397 100644
+index 5d5f7b539f..ec1cd25739 100644
 --- a/grub-core/normal/main.c
 +++ b/grub-core/normal/main.c
 @@ -440,8 +440,8 @@ grub_normal_reader_init (int nested)
