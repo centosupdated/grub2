@@ -510,6 +510,9 @@ fi
 %endif
 
 %changelog
+* Tue Sep 27 2022 CentOS Sources <bugs@centos.org> - 2.02-138.el8.centos
+- Apply debranding changes
+
 * Wed Jul 20 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-138
 - Rotate signing keys on ppc64le
 - Resolves: #2074762
