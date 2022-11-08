@@ -510,6 +510,9 @@ fi
 %endif
 
 %changelog
+* Tue Nov 08 2022 CentOS Sources <bugs@centos.org> - 2.02-142.el8.centos
+- Apply debranding changes
+
 * Thu Sep 08 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-142
 - Drop the arena size changes
 - Resolves: #2118896
