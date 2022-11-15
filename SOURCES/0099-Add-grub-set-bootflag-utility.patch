@@ -45,7 +45,7 @@ Signed-off-by: Hans de Goede <hdegoede@redhat.com>
  create mode 100644 util/grub-set-bootflag.1
 
 diff --git a/Makefile.util.def b/Makefile.util.def
-index 04551e095b..c6375933fa 100644
+index 04551e095bd..c6375933faa 100644
 --- a/Makefile.util.def
 +++ b/Makefile.util.def
 @@ -1445,3 +1445,10 @@ program = {
@@ -61,7 +61,7 @@ index 04551e095b..c6375933fa 100644
 +};
 diff --git a/util/grub-set-bootflag.c b/util/grub-set-bootflag.c
 new file mode 100644
-index 0000000000..bb198f0235
+index 00000000000..bb198f02351
 --- /dev/null
 +++ b/util/grub-set-bootflag.c
 @@ -0,0 +1,160 @@
@@ -226,7 +226,7 @@ index 0000000000..bb198f0235
 +  return 0;
 +}
 diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
-index b909f2c073..ea58362b55 100644
+index b909f2c073a..ea58362b555 100644
 --- a/conf/Makefile.extra-dist
 +++ b/conf/Makefile.extra-dist
 @@ -14,6 +14,9 @@ EXTRA_DIST += util/import_unicode.py
@@ -241,7 +241,7 @@ index b909f2c073..ea58362b55 100644
  
 diff --git a/docs/grub-boot-success.service b/docs/grub-boot-success.service
 new file mode 100644
-index 0000000000..80e79584c9
+index 00000000000..80e79584c91
 --- /dev/null
 +++ b/docs/grub-boot-success.service
 @@ -0,0 +1,6 @@
@@ -253,7 +253,7 @@ index 0000000000..80e79584c9
 +ExecStart=/usr/sbin/grub2-set-bootflag boot_success
 diff --git a/docs/grub-boot-success.timer b/docs/grub-boot-success.timer
 new file mode 100644
-index 0000000000..5d8fcba21a
+index 00000000000..5d8fcba21aa
 --- /dev/null
 +++ b/docs/grub-boot-success.timer
 @@ -0,0 +1,6 @@
@@ -265,7 +265,7 @@ index 0000000000..5d8fcba21a
 +OnActiveSec=2min
 diff --git a/util/grub-set-bootflag.1 b/util/grub-set-bootflag.1
 new file mode 100644
-index 0000000000..57801da22a
+index 00000000000..57801da22a0
 --- /dev/null
 +++ b/util/grub-set-bootflag.1
 @@ -0,0 +1,20 @@

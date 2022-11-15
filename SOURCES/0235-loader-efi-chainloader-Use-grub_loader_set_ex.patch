@@ -10,7 +10,7 @@ more than once before a boot attempt is performed.
 Signed-off-by: Chris Coulson <chris.coulson@canonical.com>
 (cherry picked from commit 4b7f0402b7cb0f67a93be736f2b75b818d7f44c9)
 (cherry picked from commit fc1a79bf0e0bc019362ace46d908a92b48dcd55b)
-[rharwood: context sludge]
+[rharwood: context sludge from previous commit]
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  grub-core/loader/efi/chainloader.c | 38 ++++++++++++++++++++++----------------

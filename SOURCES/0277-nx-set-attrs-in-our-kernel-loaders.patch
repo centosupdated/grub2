@@ -12,7 +12,6 @@ Signed-off-by: Peter Jones <pjones@redhat.com>
 [rharwood: fix aarch64 callsites]
 (cherry-picked from commit a9f79a997f01a83b36cdfa89ef2e72ac2a17c06c)
 [rharwood: uninitialized stack_attrs, double verification]
-(cherry picked from commit f9ac7ceef8a35406893c0cb9a4a8b2e5442bbb1d)
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  grub-core/kern/efi/mm.c            |  78 ++++++++++++++++++

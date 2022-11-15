@@ -17,7 +17,6 @@ Signed-off-by: Chris Coulson <chris.coulson@canonical.com>
 (cherry picked from commit fa39862933b3be1553a580a3a5c28073257d8046)
 (cherry picked from commit 0333343ee99c4e88f062789263c94291c057251b)
 [rharwood: double-frees and uninitialized, verifying twice]
-(cherry picked from commit 8e93db7cb17660c2d48e41909c4671e0e6cbc294)
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  grub-core/loader/efi/chainloader.c | 160 +++++++++++++++++++++++--------------

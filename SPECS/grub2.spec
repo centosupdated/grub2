@@ -14,7 +14,7 @@
 Name:		grub2
 Epoch:		1
 Version:	2.06
-Release:	27%{?dist}.7
+Release:	46%{?dist}
 Summary:	Bootloader with support for Linux, Multiboot and more
 License:	GPLv3+
 URL:		http://www.gnu.org/software/grub/
@@ -41,6 +41,7 @@ Source12:	sbat.csv.in
 %endif
 
 %if 0%{?centos}
+
 %ifarch x86_64 aarch64 ppc64le
 %define sb_key		centossecureboot202
 %endif
@@ -49,8 +50,9 @@ Source12:	sbat.csv.in
 %define sb_key		redhatsecureboot502
 %endif
 %ifarch ppc64le
-%define sb_key		redhatsecureboot602
+%define sb_key		redhatsecureboot702
 %endif
+
 %endif
 
 
@@ -530,19 +532,67 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %endif
 
 %changelog
-* Fri Jun 03 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-27.el9_0.7
+* Thu Aug 25 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-46
+- Sync /etc/kernel/cmdline generation with 2.06-52.fc38
+- Resolves: #1969362
+
+* Thu Aug 25 2022 Robbie Harowod <rharwood@redhat.com> - 2.06-45
+- ieee1275: implement vec5 for cas negotiation
+- Resolves: #2121192
+
+* Mon Aug 15 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-44
+- Skip rpm mtime verification on likely-vfat filesystems
+- Resolves: #2047979
+
+* Thu Aug 11 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-43
+- Generate BLS snippets during mkconfig
+- Resolves: #1969362
+
+* Tue Aug 02 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-42
+- Rest of kernel allocator fixups
+- Resolves: #2108456
+
+* Tue Aug 02 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-41
+- Kernel allocator fixups
+- Resolves: #2108456
+
+* Mon Jul 18 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-40
+- Rebuild against new ppc64le key
+- Resolves: #2074761
+
+* Tue Jun 28 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-38
+- Bless the TPM module on ppc64le
+- Resolves: #2051314
+
+* Fri Jun 03 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-37
 - CVE fixes for 2022-06-07
 - CVE-2022-28736 CVE-2022-28735 CVE-2022-28734 CVE-2022-28733
 - CVE-2021-3697 CVE-2021-3696 CVE-2021-3695
-- Resolves: #2089810
+- Resolves: #2070688
+
+* Tue May 17 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-32
+- ppc64le: make ofdisk_retries optional
+- Resolves: #2070725
+
+* Wed May 04 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-30
+- ppc64le: CAS improvements, prefix detection, and vTPM support
+- Resolves: #2068281
+- Resolves: #2051314
+- Resolves: #2076798
+
+* Wed May 04 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-29
+- Fix rpm verification report on grub.cfg permissions
+- Resolves: #2076322
+
+* Wed May 04 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-28
+- First 9.1 build; no changes from 9.0
+- Resolves: #2062874
 
 * Wed Mar 09 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-27
 - Fix initialization on efidisk patch
-- Resolves: #2060948
 
 * Tue Mar 08 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-26
 - Re-run signing with updated redhat-release
-- Resolves: #1873860
 
 * Mon Feb 28 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-25
 - Enable connectefi module
