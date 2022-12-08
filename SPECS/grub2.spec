@@ -1,22 +1,12 @@
 %undefine _hardened_build
-%global flagday 1:2.02-0.87.el7.centos.2
+
 %global tarversion 2.02~beta2
 %undefine _missing_build_ids_terminate_build
-
-%ifarch i686
-%define platform pc
-%define legacy_package_arch i386
-%define legacy_target_cpu_name i386
-%define target_cpu_name i386
-%endif
-%ifarch x86_64
-%define mock 1
-%endif
 
 Name:           grub2
 Epoch:          1
 Version:        2.02
-Release:        0.87.0.1%{?dist}%{?buildid}.9
+Release:        0.87%{?dist}%{?buildid}.11
 Summary:        Bootloader with support for Linux, Multiboot and more
 Group:          System Environment/Base
 License:        GPLv3+
@@ -27,10 +17,10 @@ Source1:	grub.macros
 Source2:	grub.patches
 Source3:	http://unifoundry.com/unifont-5.1.20080820.pcf.gz
 Source4:	gitignore
-Source5:       centos-ca-secureboot.der
-Source6:       centossecureboot001.crt
-Source7:       centossecurebootca2.crt
-Source8:       centossecureboot202.crt
+Source5:	redhatsecurebootca3.cer
+Source6:	redhatsecureboot301.cer
+Source7:	redhatsecurebootca5.cer
+Source8:	redhatsecureboot502.cer
 Source9:	sbat.csv.in
 
 %include %{SOURCE1}
@@ -64,11 +54,8 @@ BuildRequires:	pesign >= 0.99-8
 %if %{?_with_ccache: 1}%{?!_with_ccache: 0}
 BuildRequires:  ccache
 %endif
-%if 0%{?centos}
-%global efidir centos
-%endif
 
-ExcludeArch:	s390 s390x %{arm}
+ExcludeArch:	s390 s390x %{arm} %{?ix86}
 Obsoletes:	%{name} <= %{flagday}
 
 %if 0%{with_legacy_arch}
@@ -153,10 +140,6 @@ This subpackage provides tools for support of all platforms.
 %prep
 %setup -T -c -n grub-%{tarversion}
 %do_common_setup
-sed -i.orig -e 's@/efi/EFI/redhat/@/efi/EFI/%{efidir}/@' \
-    grub-%{tarversion}/util/grub-setpassword.in
-touch --reference=grub-%{tarversion}/util/grub-setpassword.in.orig \
-    grub-%{tarversion}/util/grub-setpassword.in
 %if 0%{with_efi_arch}
 %do_setup %{grubefiarch}
 sed -e "s,@@VERSION@@,%{evr},g" %{SOURCE9} \
@@ -171,10 +154,10 @@ sed -e "s,@@VERSION@@,%{evr},g" %{SOURCE9} \
 
 %build
 %if 0%{with_efi_arch}
-%do_primary_efi_build %{grubefiarch} %{grubefiname} %{grubeficdname} %{_target_platform} "'%{efi_cflags}'" %{SOURCE5} %{SOURCE6} centossecureboot001 %{SOURCE7} %{SOURCE8} centossecureboot202
+%do_primary_efi_build %{grubefiarch} %{grubefiname} %{grubeficdname} %{_target_platform} "'%{efi_cflags}'" %{SOURCE5} %{SOURCE6} redhatsecureboot301 %{SOURCE7} %{SOURCE8} redhatsecureboot502
 %endif
 %if 0%{with_alt_efi_arch}
-%do_alt_efi_build %{grubaltefiarch} %{grubaltefiname} %{grubalteficdname} %{_alt_target_platform} "'%{alt_efi_cflags}'" %{SOURCE5} %{SOURCE6} centossecureboot001 %{SOURCE7} %{SOURCE8} centossecureboot202
+%do_alt_efi_build %{grubaltefiarch} %{grubaltefiname} %{grubalteficdname} %{_alt_target_platform} "'%{alt_efi_cflags}'" %{SOURCE5} %{SOURCE6} redhatsecureboot301 %{SOURCE7} %{SOURCE8} redhatsecureboot502
 %endif
 %if 0%{with_legacy_arch}%{with_legacy_utils}
 %do_legacy_build %{grublegacyarch}
@@ -486,35 +469,43 @@ fi
 %endif
 
 %changelog
-* Tue Mar 29 2022 Robbie Harwood <rharwood@redhat.com> - 2.02-087.e7.9
+* Wed Nov 16 2022 Robbie Harwood <rharwood@redhat.com> - 2.02-087.el7.11
+- Bump sbat
+- Resolves: CVE-2022-28733
+
+* Thu Sep 15 2022 Robbie Harwood <rharwood@redhat.com> - 2.02-087.el7.10
+- Backport the relevant CVE fixes from the 2022-05-24 drop
+- Resolves: CVE-2022-28733
+
+* Tue Mar 29 2022 Robbie Harwood <rharwood@redhat.com> - 2.02-087.el7.9
 - Bump for signing
 - Resolves: #1892860
 
-* Wed Mar 09 2022 Robbie Harwood <rharwood@redhat.com> - 2.02-0.87.e7.8
+* Wed Mar 09 2022 Robbie Harwood <rharwood@redhat.com> - 2.02-0.87.el7.8
 - Fix accidental reboot in grub_exit
 - Resolves: #1892860
 
-* Mon May 17 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87.e7.7
+* Mon May 17 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87.el7.7
 - Fix boot failures in ppc64le caused by storage race condition (diegodo)
   Resolves: rhbz#1942148
 
-* Fri Mar 05 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87.e7.6
+* Fri Mar 05 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87.el7.6
 - Fix ppc64le performance issues (diegodo)
   Resolves: rhbz#1759298
 
-* Thu Mar 04 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87.e7.5
+* Thu Mar 04 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87.el7.5
 - Add the at keyboard patches that weren't included
   Resolves: rhbz#1892240
 
-* Thu Mar 04 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87.e7.4
+* Thu Mar 04 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87.el7.4
 - add keylayouts and at_keyboard modules to EFI binary
   Resolves: rhbz#1892240
 
-* Wed Mar 03 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87.e7.3
+* Wed Mar 03 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87.el7.3
 - at_keyboard: use set 1 when keyboard is in Translate mode (rmetrich)
   Resolves: rhbz#1892240
 
-* Fri Feb 26 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87.e7.2
+* Fri Feb 26 2021 Javier Martinez Canillas <javierm@redhat.com> - 2.02-0.87.el7.2
 - Fix another batch of CVEs
   Resolves: CVE-2020-14372
   Resolves: CVE-2020-25632

@@ -1,4 +1,4 @@
-From c23e77a9abea3402e29062fdc4dd60d10c9f3c07 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Diego Domingos <diegodo@br.ibm.com>
 Date: Mon, 17 May 2021 16:59:04 +0200
 Subject: [PATCH] ieee1275/ofdisk: retry on open failure
@@ -15,7 +15,7 @@ Signed-off-by: Diego Domingos <diegodo@br.ibm.com>
  2 files changed, 32 insertions(+), 8 deletions(-)
 
 diff --git a/grub-core/disk/ieee1275/ofdisk.c b/grub-core/disk/ieee1275/ofdisk.c
-index 5fabe365eca..578d2833273 100644
+index 5fabe365ec..578d283327 100644
 --- a/grub-core/disk/ieee1275/ofdisk.c
 +++ b/grub-core/disk/ieee1275/ofdisk.c
 @@ -220,7 +220,9 @@ dev_iterate (const struct grub_ieee1275_devalias *alias)
@@ -79,7 +79,7 @@ index 5fabe365eca..578d2833273 100644
    return 0;
  }
 diff --git a/include/grub/ieee1275/ofdisk.h b/include/grub/ieee1275/ofdisk.h
-index 3f583178748..7446b670213 100644
+index 3f58317874..7446b67021 100644
 --- a/include/grub/ieee1275/ofdisk.h
 +++ b/include/grub/ieee1275/ofdisk.h
 @@ -25,4 +25,12 @@ extern void grub_ofdisk_fini (void);
@@ -95,6 +95,3 @@ index 3f583178748..7446b670213 100644
 +						grub_dprintf("ofdisk","Opening disk %s failed. Retrying...\n",device); }
 +
  #endif /* ! GRUB_INIT_HEADER */
--- 
-2.31.1
-
