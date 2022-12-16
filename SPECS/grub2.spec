@@ -16,7 +16,7 @@
 Name:           grub2
 Epoch:          1
 Version:        2.02
-Release:        0.87.0.1%{?dist}%{?buildid}.11
+Release:        0.87.0.2%{?dist}%{?buildid}.11
 Summary:        Bootloader with support for Linux, Multiboot and more
 Group:          System Environment/Base
 License:        GPLv3+
