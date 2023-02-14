@@ -539,6 +539,9 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %endif
 
 %changelog
+* Tue Feb 14 2023 CentOS Sources <bugs@centos.org> - 2.06-46.el9.centos.3
+- Apply debranding changes
+
 * Fri Nov 11 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-46.el9_1.3
 - Give up on redhat-sb-certs
 - Resolves: CVE-2022-2601
