@@ -510,6 +510,9 @@ fi
 %endif
 
 %changelog
+* Tue Feb 21 2023 CentOS Sources <bugs@centos.org> - 2.02-142.el8.centos.3
+- Apply debranding changes
+
 * Mon Feb 06 2023 Robbie Harwood <rharwood@redhat.com> - 2.02-142.el8_7.3
 - Sync with 8.8 (actually 2.02-148)
 - Resolves: #2139508
