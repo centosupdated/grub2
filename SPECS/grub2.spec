@@ -533,6 +533,9 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %endif
 
 %changelog
+* Tue Apr 11 2023 CentOS Sources <bugs@centos.org> - 2.06-46.el9.centos.5
+- Apply debranding changes
+
 * Mon Mar 27 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-46.el9_1.5
 - Sync (actually 2.06-61)
 - Resolves: #2181506
