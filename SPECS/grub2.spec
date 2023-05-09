@@ -533,6 +533,9 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %endif
 
 %changelog
+* Tue May 09 2023 CentOS Sources <bugs@centos.org> - 2.06-61.el9.centos
+- Apply debranding changes
+
 * Mon Feb 20 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-61
 - ppc64le sysfs and mm update
 - Resolves: #2026579
