@@ -16,7 +16,7 @@
 Name:		grub2
 Epoch:		1
 Version:	2.06
-Release:	46%{?dist}.5
+Release:	61%{?dist}
 Summary:	Bootloader with support for Linux, Multiboot and more
 License:	GPLv3+
 URL:		http://www.gnu.org/software/grub/
@@ -533,24 +533,61 @@ mv ${EFI_HOME}/grub.cfg.stb ${EFI_HOME}/grub.cfg
 %endif
 
 %changelog
-* Tue Apr 11 2023 CentOS Sources <bugs@centos.org> - 2.06-46.el9.centos.5
-- Apply debranding changes
+* Mon Feb 20 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-61
+- ppc64le sysfs and mm update
+- Resolves: #2026579
 
-* Mon Mar 27 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-46.el9_1.5
-- Sync (actually 2.06-61)
-- Resolves: #2181506
+* Wed Feb 15 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-60
+- Sync patches with Fedora
+- Resolves: #2007427
 
-* Tue Feb 07 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-46.el9_1.4
-- Sync with 9.2 (actually 2.06-58)
+* Wed Feb 08 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-59
+- ppc64le: sync cas/tpm patchset with upstream
+- Resolves: #2143420
+
+* Mon Feb 06 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-58
+- ppc64le: cas5, take 3
+- Resolves: #2153071
+
+* Wed Feb 01 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-57
+- Pull in allocator fixes from upstream
 - Resolves: #2156419
 
-* Fri Nov 11 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-46.el9_1.3
-- Give up on redhat-sb-certs
+* Tue Jan 31 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-56
+- ppc64le: disable mdraid < 1.1
+- Resolves: #2143420
+
+* Fri Jan 27 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-55
+- Fix grub-probe isuses in previous commit
+- Resolves: #2143420
+
+* Fri Jan 27 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-54
+- ppc64le: update signed media fixes
+- Resolves: #2143420
+
+* Fri Jan 13 2023 Robbie Harwood <rharwood@redhat.com> - 2.06-53
+- ppc64le: fix issues using core.elf on boot media
+- Resolves: #2143420
+
+* Wed Dec 14 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-52
+- ppc64le: fix lpar cas5
+- Resolves: #2153071
+
+* Mon Nov 21 2022 Robbie Harwood <rharwood@redhat.com> - 1:2.06-51
+- Bless the ofnet module down in ppc64le
+- Resolves: #2143420
+
+* Thu Nov 03 2022 Robbie Harwood <rharwood@redhat.com> - 1:2.06-50
+- Font CVE fixes
 - Resolves: CVE-2022-2601
 
-* Thu Nov 03 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-46.el9_1.2
-- CVE update (actually 2.06-49)
-- Resolves: CVE-2022-2601
+* Fri Oct 28 2022 Robbie Harwood <rharwood@redhat.com> - 1:2.06-48
+- TDX measurement to RTMR
+- Resolves: #1981487
+
+* Wed Oct 12 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-47
+- x86-efi: Fix an incorrect array size in kernel allocation
+- Resolves: #2031289
 
 * Thu Aug 25 2022 Robbie Harwood <rharwood@redhat.com> - 2.06-46
 - Sync /etc/kernel/cmdline generation with 2.06-52.fc38
