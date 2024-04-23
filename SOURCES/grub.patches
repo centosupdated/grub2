@@ -484,3 +484,16 @@ Patch0483: 0483-btrfs-Move-logging-code-in-grub_btrfs_read_logical.patch
 Patch0484: 0484-btrfs-Move-the-error-logging-from-find_device-to-its.patch
 Patch0485: 0485-fs-btrfs-Fix-more-ASAN-and-SEGV-issues-found-with-fu.patch
 Patch0486: 0486-fs-btrfs-Fix-more-fuzz-issues-related-to-chunks.patch
+Patch0487: 0487-font-Reject-glyphs-exceeds-font-max_glyph_width-or-f.patch
+Patch0488: 0488-font-Fix-size-overflow-in-grub_font_get_glyph_intern.patch
+Patch0489: 0489-font-Fix-several-integer-overflows-in-grub_font_cons.patch
+Patch0490: 0490-font-Remove-grub_font_dup_glyph.patch
+Patch0491: 0491-font-Fix-integer-overflow-in-ensure_comb_space.patch
+Patch0492: 0492-font-Fix-integer-overflow-in-BMP-index.patch
+Patch0493: 0493-font-Fix-integer-underflow-in-binary-search-of-char-.patch
+Patch0494: 0494-fbutil-Fix-integer-overflow.patch
+Patch0495: 0495-font-Fix-an-integer-underflow-in-blit_comb.patch
+Patch0496: 0496-font-Harden-grub_font_blit_glyph-and-grub_font_blit_.patch
+Patch0497: 0497-font-Assign-null_font-to-glyphs-in-ascii_font_glyph.patch
+Patch0498: 0498-normal-charset-Fix-an-integer-overflow-in-grub_unico.patch
+Patch0499: 0499-safemath-add-grub_cast-for-gcc-5.1.patch
